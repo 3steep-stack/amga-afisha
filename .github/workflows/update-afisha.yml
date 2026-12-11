@@ -41,7 +41,7 @@ jobs:
               value = html.unescape(value)
               return re.sub(r"\s+", " ", value).strip()
 
-          # Собираем даты сеансов по их ID
+          # Собираем даты сеансов по ID
           session_dates = {}
 
           pattern = (
@@ -89,19 +89,25 @@ jobs:
               image = get(r'data-image-preview-src=["\']([^"\']+)')
               href = get(r'href=["\'](/amga-dnt/e\d+)')
 
+              # Извлекаем описание мероприятия
               desc_match = re.search(
-                  r'<div\b(?=[^>]*class=["\'][^"\']*'
-                  r'quick-tickets-event-card__description[^"\']*["\'])'
-                  r'[^>]*>([\s\S]*?)</div>',
-                  card, re.I
+                  r'<div[^>]*quick-tickets-event-card__description[^>]*>(.*?)</div>',
+                  card,
+                  re.I | re.S
               )
 
               description = ""
-              if desc_match:
-                  description = clean(
-                      re.split(r'<a\b', desc_match.group(1), flags=re.I)[0]
-                  )
 
+              if desc_match:
+                  description_html = re.sub(
+                      r'<a\b[^>]*>.*?</a>',
+                      '',
+                      desc_match.group(1),
+                      flags=re.I | re.S
+                  )
+                  description = clean(description_html)
+
+              # Собираем даты сеансов
               ids = re.findall(
                   r'data-session-id=["\'](\d+)',
                   card, re.I
