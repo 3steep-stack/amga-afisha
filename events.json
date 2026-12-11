@@ -8,7 +8,9 @@
       "url": "https://quicktickets.ru/amga-dnt/e7",
       "description": "",
       "age": "0",
-      "dates": []
+      "dates": [
+        "02 января 2027 (сб) 17:00"
+      ]
     },
     {
       "title": "Новогодний музыкальный спектакль  «Вечное звучание»",
@@ -16,7 +18,9 @@
       "url": "https://quicktickets.ru/amga-dnt/e4",
       "description": "",
       "age": "0",
-      "dates": []
+      "dates": [
+        "03 января 2027 (вс) 19:00"
+      ]
     },
     {
       "title": "\"КҮЛ-TOUR 2027\" (Спектакль «Тур смеха»)",
@@ -24,7 +28,10 @@
       "url": "https://quicktickets.ru/amga-dnt/e5",
       "description": "",
       "age": "0",
-      "dates": []
+      "dates": [
+        "04 января 2027 (пн) 17:00",
+        "04 января 2027 (пн) 19:00"
+      ]
     },
     {
       "title": "Представление “Якутская комедия” (SAKHA STANDUP. Новогодний тур.)",
@@ -32,7 +39,10 @@
       "url": "https://quicktickets.ru/amga-dnt/e6",
       "description": "",
       "age": "6",
-      "dates": []
+      "dates": [
+        "05 января 2027 (вт) 17:00",
+        "05 января 2027 (вт) 19:00"
+      ]
     },
     {
       "title": "Концертная программа «Уруй-айхал, бэйби!»",
@@ -40,7 +50,9 @@
       "url": "https://quicktickets.ru/amga-dnt/e9",
       "description": "",
       "age": "0",
-      "dates": []
+      "dates": [
+        "06 января 2027 (ср) 18:00"
+      ]
     },
     {
       "title": "Вечер песни \"Ылла, ыллаа\" (Ирена, Розалина Файрушины)",
@@ -48,7 +60,9 @@
       "url": "https://quicktickets.ru/amga-dnt/e8",
       "description": "",
       "age": "0",
-      "dates": []
+      "dates": [
+        "08 января 2027 (пт) 17:00"
+      ]
     },
     {
       "title": "W1LD & МААХТА TOUR",
@@ -56,7 +70,9 @@
       "url": "https://quicktickets.ru/amga-dnt/e3",
       "description": "",
       "age": "6",
-      "dates": []
+      "dates": [
+        "15 января 2027 (пт) 19:00"
+      ]
     }
   ]
 }
