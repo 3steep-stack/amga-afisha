@@ -25,32 +25,44 @@ jobs:
       - name: Загрузить афишу QuickTickets
         run: |
           python - <<'PY'
-          import json, re, html
+          import json
+          import re
+          import html
           from urllib.request import Request, urlopen
 
           req = Request(
               "https://quicktickets.ru/amga-dnt",
-              headers={"User-Agent": "Mozilla/5.0"}
+              headers={
+                  "User-Agent": "Mozilla/5.0"
+              }
           )
 
-          with urlopen(req, timeout=30) as r:
-              page = r.read().decode("utf-8", "replace")
+          with urlopen(req, timeout=30) as response:
+              page = response.read().decode(
+                  "utf-8", "replace"
+              )
 
           def clean(value):
-              value = re.sub(r"<[^>]+>", " ", value)
+              value = re.sub(
+                  r"<[^>]+>", " ", value
+              )
               value = html.unescape(value)
-              return re.sub(r"\s+", " ", value).strip()
+              return re.sub(
+                  r"\s+", " ", value
+              ).strip()
 
-          # Собираем даты сеансов по ID
+          # Получаем даты сеансов
           session_dates = {}
 
-          pattern = (
+          session_pattern = (
               r'<div\b(?=[^>]*class=["\'][^"\']*'
               r'quick-tickets-session-option[^"\']*["\'])'
               r'[^>]*>[\s\S]*?</div>'
           )
 
-          for m in re.finditer(pattern, page, re.I):
+          for m in re.finditer(
+              session_pattern, page, re.I
+          ):
               block = m.group(0)
 
               sid = re.search(
@@ -65,33 +77,74 @@ jobs:
               )
 
               if sid and label:
-                  session_dates[sid.group(1)] = clean(label.group(1))
+                  session_dates[sid.group(1)] = clean(
+                      label.group(1)
+                  )
 
-          # Находим карточки мероприятий
-          starts = list(re.finditer(
-              r'<div\b(?=[^>]*class=["\'][^"\']*'
-              r'quick-tickets-event-card[^"\']*["\'])[^>]*>',
-              page, re.I
-          ))
+          # Ищем только основные карточки мероприятий
+          starts = []
+
+          for m in re.finditer(
+              r'<div\b[^>]*>', page, re.I | re.S
+          ):
+              class_match = re.search(
+                  r'\bclass=["\']([^"\']*)["\']',
+                  m.group(0),
+                  re.I
+              )
+
+              if (
+                  class_match
+                  and "quick-tickets-event-card"
+                  in class_match.group(1).split()
+              ):
+                  starts.append(m)
 
           events = []
 
           for i, match in enumerate(starts):
               start = match.start()
-              end = starts[i + 1].start() if i + 1 < len(starts) else len(page)
+
+              end = (
+                  starts[i + 1].start()
+                  if i + 1 < len(starts)
+                  else len(page)
+              )
+
               card = page[start:end]
 
               def get(pattern):
-                  m = re.search(pattern, card, re.I | re.S)
-                  return html.unescape(m.group(1)).strip() if m else ""
+                  m = re.search(
+                      pattern, card, re.I | re.S
+                  )
 
-              title = get(r'data-filter-name=["\']([^"\']*)')
-              image = get(r'data-image-preview-src=["\']([^"\']+)')
-              href = get(r'href=["\'](/amga-dnt/e\d+)')
+                  if not m:
+                      return ""
 
-              # Извлекаем описание мероприятия
+                  return html.unescape(
+                      m.group(1)
+                  ).strip()
+
+              # Название
+              title = get(
+                  r'data-filter-name=["\']([^"\']*)'
+              )
+
+              # Фотография
+              image = get(
+                  r'data-image-preview-src=["\']([^"\']+)'
+              )
+
+              # Ссылка на мероприятие
+              href = get(
+                  r'href=["\'](/amga-dnt/e\d+)'
+              )
+
+              # Описание мероприятия
               desc_match = re.search(
-                  r'<div[^>]*quick-tickets-event-card__description[^>]*>(.*?)</div>',
+                  r'<div\b[^>]*class=["\'][^"\']*'
+                  r'\bquick-tickets-event-card__description'
+                  r'\b[^"\']*["\'][^>]*>(.*?)</div>',
                   card,
                   re.I | re.S
               )
@@ -105,52 +158,82 @@ jobs:
                       desc_match.group(1),
                       flags=re.I | re.S
                   )
-                  description = clean(description_html)
 
-              # Собираем даты сеансов
+                  description = clean(
+                      description_html
+                  )
+
+              # Даты сеансов
               ids = re.findall(
                   r'data-session-id=["\'](\d+)',
-                  card, re.I
+                  card,
+                  re.I
               )
 
               dates = list(dict.fromkeys(
                   session_dates[sid]
-                  for sid in ids if sid in session_dates
+                  for sid in ids
+                  if sid in session_dates
               ))
 
-              age = get(r'data-age-restriction=["\']([^"\']*)')
+              # Возрастное ограничение
+              age = get(
+                  r'data-age-restriction=["\']([^"\']*)'
+              )
 
               if title and href:
                   events.append({
                       "title": title,
                       "image": image,
-                      "url": "https://quicktickets.ru" + href,
+                      "url": (
+                          "https://quicktickets.ru" + href
+                      ),
                       "description": description,
                       "age": age,
                       "dates": dates
                   })
 
+          # Формируем JSON
           data = {
               "success": True,
               "count": len(events),
               "events": events
           }
 
-          with open("events.json", "w", encoding="utf-8") as f:
-              json.dump(data, f, ensure_ascii=False, indent=2)
+          with open(
+              "events.json",
+              "w",
+              encoding="utf-8"
+          ) as f:
+              json.dump(
+                  data,
+                  f,
+                  ensure_ascii=False,
+                  indent=2
+              )
 
           print("Мероприятий:", len(events))
-          print("Дат сеансов:", sum(len(e["dates"]) for e in events))
-          print("Описаний:", sum(bool(e["description"]) for e in events))
+          print(
+              "Дат сеансов:",
+              sum(len(e["dates"]) for e in events)
+          )
+          print(
+              "Описаний:",
+              sum(bool(e["description"]) for e in events)
+          )
 
           if not events:
-              raise Exception("QuickTickets не вернул мероприятия")
-          PY
+              raise Exception(
+                  "QuickTickets не вернул мероприятия"
+              )
 
       - name: Сохранить афишу
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
           git add events.json
+
           git commit -m "Обновление афиши" || echo "Нет изменений"
+
           git push
