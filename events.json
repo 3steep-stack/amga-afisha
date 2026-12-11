@@ -1,5 +1,62 @@
 {
   "success": true,
-  "count": 0,
-  "events": []
+  "count": 7,
+  "events": [
+    {
+      "title": "Вечер песни и стендапа. (Күл да күл. Ылла да ыллаа.)",
+      "image": "https://quicktickets.ru/files/o/amga-dnt/e/7/photo.jpg?1796802277",
+      "url": "https://quicktickets.ru/amga-dnt/e7",
+      "description": "",
+      "age": "0",
+      "dates": []
+    },
+    {
+      "title": "Новогодний музыкальный спектакль  «Вечное звучание»",
+      "image": "https://quicktickets.ru/files/o/amga-dnt/e/4/photo.jpg?1796787422",
+      "url": "https://quicktickets.ru/amga-dnt/e4",
+      "description": "",
+      "age": "0",
+      "dates": []
+    },
+    {
+      "title": "\"КҮЛ-TOUR 2027\" (Спектакль «Тур смеха»)",
+      "image": "https://quicktickets.ru/files/o/amga-dnt/e/5/photo.jpg?1796793943",
+      "url": "https://quicktickets.ru/amga-dnt/e5",
+      "description": "",
+      "age": "0",
+      "dates": []
+    },
+    {
+      "title": "Представление “Якутская комедия” (SAKHA STANDUP. Новогодний тур.)",
+      "image": "https://quicktickets.ru/files/o/amga-dnt/e/6/photo.jpg?1796798673",
+      "url": "https://quicktickets.ru/amga-dnt/e6",
+      "description": "",
+      "age": "6",
+      "dates": []
+    },
+    {
+      "title": "Концертная программа «Уруй-айхал, бэйби!»",
+      "image": "https://quicktickets.ru/files/o/amga-dnt/e/9/photo.jpg?1796868913",
+      "url": "https://quicktickets.ru/amga-dnt/e9",
+      "description": "",
+      "age": "0",
+      "dates": []
+    },
+    {
+      "title": "Вечер песни \"Ылла, ыллаа\" (Ирена, Розалина Файрушины)",
+      "image": "https://quicktickets.ru/files/o/amga-dnt/e/8/photo.jpg?1796805684",
+      "url": "https://quicktickets.ru/amga-dnt/e8",
+      "description": "",
+      "age": "0",
+      "dates": []
+    },
+    {
+      "title": "W1LD & МААХТА TOUR",
+      "image": "https://quicktickets.ru/files/o/amga-dnt/e/3/photo.jpg?1796612540",
+      "url": "https://quicktickets.ru/amga-dnt/e3",
+      "description": "",
+      "age": "6",
+      "dates": []
+    }
+  ]
 }
